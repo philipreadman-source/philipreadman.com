@@ -238,7 +238,7 @@ ul { list-style: none; }
   grid-column: 3 / -1; margin: 0 var(--label);
   position: relative; aspect-ratio: 829 / 700;
   border-radius: var(--radius); overflow: hidden;
-  background: #64795b;
+  background: #f0f0ef;   /* the soft grey of the Quiet Table panels */
 }
 .side-project__link { position: absolute; inset: 0; display: block; }   /* the whole card opens the side project page */
 .side-project__screen {
@@ -625,7 +625,7 @@ div.layered__fg--tags { overflow: visible; }
 /* Phones: a wide flat panel can take the half-panel shape (821:700) and crop in, so its content
    reads bigger (e.g. Rovio timeline). --pos-sm sets what stays in view. */
 @media (max-width: 640px) {
-  .media-img--fill-sm { aspect-ratio: 821 / 700; object-fit: cover; object-position: var(--pos-sm, 50% 50%); }
+  .media-img--fill-sm { aspect-ratio: var(--ratio-fill-sm, 821 / 700); object-fit: cover; object-position: var(--pos-sm, 50% 50%); }
   /* …or keep the whole image at full width, centred, with the panel colour above and below */
   .media-img--box-sm { aspect-ratio: 821 / 700; object-fit: contain; object-position: var(--pos-sm, 50% 50%); background: var(--box-bg, transparent); }
   /* …or show a chosen width of a full panel (--zoom-ratio = that width : 966), on its bottom
@@ -718,7 +718,7 @@ div.layered__fg--tags { overflow: visible; }
 .release .bullets li { padding-left: 0; }
 .release .bullets li::marker { color: var(--text); }
 /* Hero: the Home card's walkthrough, its window centred on the card's green */
-.qt-hero { display: grid; place-items: center; aspect-ratio: 1673 / 966; border-radius: var(--radius); background: #64795b; overflow: hidden; }
+.qt-hero { display: grid; place-items: center; aspect-ratio: 1673 / 966; border-radius: var(--radius); background: #f0f0ef; overflow: hidden; }
 .qt-hero__screen {
   position: relative; width: 74.72%; aspect-ratio: 727 / 449; overflow: hidden;
   border-radius: 1.375% / 2.227%;                    /* the card's 10px corners, scaled with the window */
@@ -730,6 +730,11 @@ div.layered__fg--tags { overflow: visible; }
    bottom-left, 4px apart. In code rather than the image, so they can do more later.
    Dark cards: white 20% outline; light cards: grey 20%. Text is the dark pages' muted grey */
 .qt-card { position: relative; }
+/* Phones: a white strip under the image, so the tag sits below the handsets, not over them */
+@media (max-width: 640px) {
+  .qt-card--tag-below { padding-bottom: 56px; border-radius: var(--radius); background: #fff; }
+  .qt-card--tag-below > .media-img { border-radius: var(--radius) var(--radius) 0 0; }
+}
 .qt-tags { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 4px; }
 .qt-tag { padding: 10px; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 8px; color: #9ba0a3; }
 .qt-tags--light .qt-tag { border-color: rgb(126 126 126 / 0.2); }

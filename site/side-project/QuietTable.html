@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/css/style.css?v=17">
+  <link rel="stylesheet" href="/css/style.css?v=25">
   <!-- Favicon: square with a centred dot (from the old site), contrasting with the browser's tab bar -->
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-dark.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-light.png" media="(prefers-color-scheme: dark)">
@@ -66,7 +66,7 @@
   </section>
 
   <!-- Hero: the Quiet Table walkthrough (Philip's 4K export, QT-4k.mp4, trimmed by him to 76.5s), played
-       at 1.1×, on the Home card's green. The window is centred at 74.72% of the panel width, like the
+       at 1.1×, on the soft grey of the other panels (#f0f0ef). The window is centred at 74.72% of the panel width, like the
        other video panels; phones get the taller panel and a 92% window. Cropped to the app window
        (as the Home card's Figma mask) and quality-encoded: HEVC at full 2804 × 1736 for retina,
        H.264 at 1402 × 868 -->
@@ -108,7 +108,7 @@
   </section>
 
   <!-- Images (Figma: page-stack), in Figma's order; 9, 11a and 14a are videos -->
-  <section class="case-media" aria-label="Side project images">
+  <section class="case-media case-media--story" aria-label="Side project images">
     <!-- 1 -->
     <img class="media-img" src="/img/quiettable/1-1x.png" srcset="/img/quiettable/1-1x.png 1673w, /img/quiettable/1-2x.png 3346w"
          sizes="(max-width: 640px) calc(100vw - 32px), calc(100vw - 96px)" alt="Value model: personal taste, the social graph and agentic UX, overlapping" width="1673" height="966" loading="lazy" decoding="async">
@@ -179,7 +179,7 @@
       <div class="block block--wide">
         <h2 class="label">UI</h2>
         <div class="prose">
-          <p>Meta’s Astryx is an open-source design system that’s fully customisable and agent-ready. I wanted the system to produce the right UI elements based on user requests. Designing a vertical flow is easy enough: you can tell the wizard which components to use, like time cards or calendar pickers.</p>
+          <p>For the web version I’m using Meta’s Astryx, an open-source design system that’s fully customisable and agent-ready. The iOS version is native for now. Once I’m happy with the orchestration, I’ll design custom UI.</p>
           <p>When a user leaves the set vertical flow, knowing which component to surface becomes more difficult. ChatGPT 6 recently released “Intelligent UI”, solving for exactly this pattern.</p>
         </div>
       </div>
@@ -193,42 +193,36 @@
     </div>
     <!-- 8 -->
     <div class="media-pair">
-      <img class="media-img" src="/img/quiettable/8a-1x.png" srcset="/img/quiettable/8a-1x.png 821w, /img/quiettable/8a-2x.png 1641w"
-           sizes="(max-width: 640px) calc(100vw - 32px), 47vw" alt="Choosing who’s coming, to weight their taste in the search" width="821" height="700" loading="lazy" decoding="async">
+      <img class="media-img" src="/img/quiettable/8a-v2-1x.png" srcset="/img/quiettable/8a-v2-1x.png 821w, /img/quiettable/8a-v2-2x.png 1642w"
+           sizes="(max-width: 640px) calc(100vw - 32px), 47vw" alt="A restaurant card: Café-Restaurant De Plantage, its Quiet Table score, details, opening hours and reviews" width="821" height="700" loading="lazy" decoding="async">
       <img class="media-img" src="/img/quiettable/8b-1x.png" srcset="/img/quiettable/8b-1x.png 821w, /img/quiettable/8b-2x.png 1641w"
            sizes="(max-width: 640px) calc(100vw - 32px), 47vw" alt="Places you enjoy, ranked as Loved, Liked or Fine" width="821" height="700" loading="lazy" decoding="async">
     </div>
     <!-- 9: the two searches side by side, as videos in tall panels (Figma: 821 × 966 each). a is
-         QT-Casual (661 × 856, 8px corners, on white), b is QT-agenton (661 × 800, on #0a0a0a); both
-         cover-cropped to their boxes like Figma and at 2× (HEVC 2.3 + 4.2MB, H.264 3.4 + 6.5MB) -->
+         the casual search recording (landscape crop wide enough for the restaurant modal, played at 1.2×, on white; trimmed at 32.8s, before the typed question), b is the iOS launch screen on white;
+         a is cover-cropped to its box like Figma, at 2× -->
     <div class="media-pair">
-      <div class="layered" style="--ratio: 821 / 966; --ratio-sm: 821 / 966; --layer-bg: #ffffff; --fg-w: 80.51%; --fg-w-sm: 80.51%; --fg-ratio: 661 / 856; --fg-cx: 50.73%; --fg-radius: 1.21% / 0.935%;">
-        <video class="layered__fg" poster="/img/quiettable/casual-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Casual search with the agent off: occasion, party size and who’s coming">
-          <source src="/video/quiettable/casual-hevc.mp4" type='video/mp4; codecs="hvc1"'>
-          <source src="/video/quiettable/casual-h264.mp4" type="video/mp4">
+      <div class="layered" style="--ratio: 821 / 966; --ratio-sm: 821 / 966; --layer-bg: #ffffff; --fg-w: 90%; --fg-w-sm: 90%; --fg-ratio: 2350 / 1974; --fg-cx: 50%; --fg-radius: 1.21% / 0.935%;">
+        <video class="layered__fg" poster="/img/quiettable/casual-v4-poster.jpg" data-autoplay muted loop playsinline preload="none" data-rate="1.2" aria-label="Casual search with the agent off: occasion, day and time, picks, then refining by outcome">
+          <source src="/video/quiettable/casual-v4-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+          <source src="/video/quiettable/casual-v4-h264.mp4" type="video/mp4">
         </video>
-        <div class="qt-tags qt-tags--light"><span class="label qt-tag">Casual, Agent Off</span></div>
       </div>
-      <div class="layered" style="--ratio: 821 / 966; --ratio-sm: 821 / 966; --layer-bg: #0a0a0a; --fg-w: 80.51%; --fg-w-sm: 80.51%; --fg-ratio: 661 / 800; --fg-cx: 50.79%;">
-        <video class="layered__fg" poster="/img/quiettable/agenton-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Date night with the agent on: a conversational search for Molly’s picks">
-          <source src="/video/quiettable/agenton-hevc.mp4" type='video/mp4; codecs="hvc1"'>
-          <source src="/video/quiettable/agenton-h264.mp4" type="video/mp4">
-        </video>
-        <div class="qt-tags"><span class="label qt-tag">Date Night, Agent On</span></div>
+      <div class="qt-card">
+        <img class="media-img" src="/img/quiettable/9b-v3-1x.png" srcset="/img/quiettable/9b-v3-1x.png 821w, /img/quiettable/9b-v3-2x.png 1642w"
+             sizes="(max-width: 640px) calc(100vw - 32px), 47vw" alt="Quiet Table on iPhone: the splash screen" width="821" height="966" loading="lazy" decoding="async">
       </div>
     </div>
-    <!-- 10: the tags are HTML, not part of the images -->
-    <div class="media-pair">
-      <div class="qt-card">
-      <img class="media-img" src="/img/quiettable/10a-1x.png" srcset="/img/quiettable/10a-1x.png 821w, /img/quiettable/10a-2x.png 1641w"
-           sizes="(max-width: 640px) calc(100vw - 32px), 47vw" alt="Personalised results: date-night picks in London matched to Molly’s taste" width="821" height="700" loading="lazy" decoding="async">
-        <div class="qt-tags"><span class="label qt-tag">Personalised Results</span></div>
-      </div>
-      <div class="qt-card">
-      <img class="media-img" src="/img/quiettable/10b-1x.png" srcset="/img/quiettable/10b-1x.png 821w, /img/quiettable/10b-2x.png 1641w"
-           sizes="(max-width: 640px) calc(100vw - 32px), 47vw" alt="Ask the agent: the chat input" width="821" height="700" loading="lazy" decoding="async">
-        <div class="qt-tags"><span class="label qt-tag">Ask The Agent</span></div>
-      </div>
+    <!-- 16, 17: the iOS app, full width on white (Figma: 1673 × 942); tags are HTML. Phones crop in to the handsets -->
+    <div class="qt-card qt-card--tag-below">
+      <img class="media-img media-img--fill-sm" style="--ratio-fill-sm: 900 / 942;" src="/img/quiettable/16-1x.png" srcset="/img/quiettable/16-1x.png 1673w, /img/quiettable/16-2x.png 3346w"
+           sizes="(max-width: 640px) calc(100vw - 32px), calc(100vw - 96px)" alt="iOS restaurant card: a friend’s review with photos, and the place’s details, map and booking" width="1673" height="942" loading="lazy" decoding="async">
+      <div class="qt-tags qt-tags--light"><span class="label qt-tag">iOS restaurant card</span></div>
+    </div>
+    <div class="qt-card qt-card--tag-below">
+      <img class="media-img media-img--fill-sm" style="--ratio-fill-sm: 1230 / 942;" src="/img/quiettable/17-v2-1x.png" srcset="/img/quiettable/17-v2-1x.png 1673w, /img/quiettable/17-v2-2x.png 3346w"
+           sizes="(max-width: 640px) calc(100vw - 32px), calc(100vw - 96px)" alt="iOS Find and Friends: picks for your table, refining with AI search, and your friends list" width="1673" height="942" loading="lazy" decoding="async">
+      <div class="qt-tags qt-tags--light"><span class="label qt-tag">iOS Find &amp; friends</span></div>
     </div>
 
     <!-- Text in the stack (Figma: page-stack → Brand) -->
