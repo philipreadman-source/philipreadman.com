@@ -1023,7 +1023,7 @@ div.layered__fg--tags { overflow: visible; }
 .kb-load { position: relative; container-type: inline-size; }
 .kb-load__pill {
   --u: var(--panel-u, calc(100cqw / 821));
-  position: absolute; left: calc(var(--u) * 41); top: calc(var(--u) * 197); width: calc(var(--u) * 739); height: calc(var(--u) * 76);
+  position: absolute; left: calc(var(--u) * 96.5); top: calc(var(--u) * 168); width: calc(var(--u) * 628); height: calc(var(--u) * 76);   /* 15% narrower, matches the modal below */
   border-radius: calc(var(--u) * 38); background: #fafafa;
   font-family: "Host Grotesk", var(--font);
 }
