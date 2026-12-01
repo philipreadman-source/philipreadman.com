@@ -603,7 +603,7 @@ if (kbLoad) {
   if ("ResizeObserver" in window) {
     new ResizeObserver(([e]) => kbLoad.style.setProperty("--panel-u", `${e.contentRect.width / 821}px`)).observe(kbLoad);
   }
-  const from = [9, 98, 211], to = [8, 48, 104];   // #0962D3 → #083068
+  const from = [0, 118, 255], to = [10, 64, 137];   // Dobbin blue/500 #0076FF → blue/800 #0A4089
   const paint = (p) => {
     bar.style.width = `${p * 100}%`;
     bar.style.background = `rgb(${from.map((c, i) => Math.round(c + (to[i] - c) * p)).join(" ")})`;
