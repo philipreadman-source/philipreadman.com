@@ -603,11 +603,8 @@ if (kbLoad) {
   if ("ResizeObserver" in window) {
     new ResizeObserver(([e]) => kbLoad.style.setProperty("--panel-u", `${e.contentRect.width / 821}px`)).observe(kbLoad);
   }
-  const from = [0, 118, 255], to = [10, 64, 137];   // Dobbin blue/500 #0076FF → blue/800 #0A4089
-  const paint = (p) => {
-    bar.style.width = `${p * 100}%`;
-    bar.style.background = `rgb(${from.map((c, i) => Math.round(c + (to[i] - c) * p)).join(" ")})`;
-  };
+  // Flat Dobbin blue/500 (#0076FF), set in the CSS
+  const paint = (p) => { bar.style.width = `${p * 100}%`; };
   // [status, progress at the end of the step, ms]
   const steps = [
     ["Reading the file", 0.22, 1300],
