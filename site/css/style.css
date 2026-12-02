@@ -249,6 +249,8 @@ ul { list-style: none; }
   border-radius: 10px;
   box-shadow: 0 8px 24px 4px rgb(0 0 0 / 0.06);   /* Figma drop shadow */
 }
+/* The casual web video (Quiet Table slot 9a) is near the card's own shape: centred, same side margins */
+.side-project__screen--casual { top: 50%; translate: 0 -50%; aspect-ratio: 2350 / 1974; }
 /* The video is already cropped to the app window (Figma video fill crop, QT-clip 1) */
 .side-project__screen video {
   position: absolute; inset: 0; width: 100%; height: 100%;
