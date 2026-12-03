@@ -39,12 +39,65 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap">
+  <!-- Inter: the charge post UI font, for the speed module rebuilt in HTML -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
   <link rel="stylesheet" href="css/style.css?v=17">
   <!-- Favicon: square with a centred dot (from the old site), contrasting with the browser's tab bar -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-dark.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-light.png" media="(prefers-color-scheme: dark)">
+  <style>
+    /* SR-style test: soft muted ground that drifts between greens and blues per section */
+    html:has(body.pt), body.pt { background: var(--pt-bg, #292f32); transition: background-color 1.6s ease; }
+    .pt .layered:not(.mod) { --layer-bg: rgb(16 16 16 / 0.16); background: rgb(16 16 16 / 0.16); }
+    .jmap { position: relative; aspect-ratio: 1673 / 966; border-radius: var(--radius); overflow: hidden; background: rgb(16 16 16 / 0.1); }
+    .jmap > img { position: absolute; display: block; height: auto; }
+    .pt .hl { --hl: rgb(16 16 16 / 0.35); color: inherit; }
+    /* Modular system: one bento of equal-height tiles, 3 columns. Every module at one scale:
+       --w is its Figma width in the 536-wide tile, shown at 88% so each has the same breathing room */
+    .mods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
+    .mod { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--tile, #2a2f33);
+      aspect-ratio: 536 / 620; outline: 1px solid var(--stroke-soft); outline-offset: -1px; }
+    .mod--wide { grid-column: span 2; aspect-ratio: auto; }
+    .mod > img, .mod > video { position: absolute; left: 50%; top: var(--cy, 50%); translate: -50% -50%; display: block;
+      width: calc(var(--w) / var(--tw, 536) * 88%); height: auto; }
+    .mod--wide { --tw: 1104; }
+    .mod--fill > video { width: auto; height: 100%; }
+    /* Connecting film: its ground renders a shade off the tile on some screens, so feather its edges away */
+    .mod--connect > video { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
+      -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent); mask-composite: intersect; }
+    /* the bays film fills its tile, so draw the 1px faded stroke on top of it */
+    .mod--fill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--stroke-soft); pointer-events: none; }
+    /* speed module: units of the tile width (cqw); text from the old video frame (Inter) */
+    .mod--speed { container-type: size; }
+    .spd { position: absolute; left: 13.4cqw; bottom: 11.57cqw; /* 72 of the 536 tile, to the number baseline */ font-family: Inter, system-ui, sans-serif; white-space: nowrap; }
+    .spd :where(p) { margin: 0; line-height: 1; }
+    .spd__label { font-size: 3.89cqw; font-weight: 400; color: #bacac8; }
+    .spd__value { margin-top: 1.84cqw; /* 18 (of 536) from the label's descenders to the digits */ font-size: 13.4cqw; /* a step under the charge module's "51" */ font-weight: 400; letter-spacing: -0.01em; color: #f9f9fa; font-variant-numeric: tabular-nums; }
+    .spd__unit { margin-left: 1.63cqw; font-size: 3.23cqw; font-weight: 600; letter-spacing: 0; color: #b6c6c5; }
+    /* vehicle tile: sizes in tile widths (cqw), measured from the "Connecting..." film beside it.
+       Car centred on the same height as its ring; name on the same baseline, at the same size */
+    .mod--car { container-type: inline-size; }
+    .car { position: absolute; left: 50%; top: calc(50% - 4.43cqw); width: 42.85cqw; translate: -50% -50%; }
+    .car img { display: block; width: 100%; height: auto; }
+    .car__dot { position: absolute; left: 19.3%; top: 8%; width: 13.5%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: #21befb;
+      scale: 0; opacity: 0; transition: scale 0.55s cubic-bezier(.34, 1.7, .5, 1), opacity 0.25s ease; transition-delay: 0.3s; }
+    .mod--car.is-in .car__dot { scale: 1; opacity: 0.75; }
+    @media (prefers-reduced-motion: reduce) { .car__dot { scale: 1; opacity: 0.75; transition: none; } }
+    .car__name { position: absolute; left: 0; right: 0; top: calc(50% + 27.15cqw); translate: 0 -0.8635em; margin: 0; text-align: center;
+      font: 600 4.1cqw / 1 Inter, system-ui, sans-serif; color: #fafafa; white-space: nowrap; }
+    @media (max-width: 640px) {
+      .mods { grid-template-columns: 1fr; }
+      .mod { aspect-ratio: 1 / 1; }
+      .mod--wide { grid-column: auto; --tw: 536; }
+      .mod--wide > img { max-width: 90%; }
+      .mod--btns > img { max-width: 94.5%; }   /* 5% bigger on phones */
+      /* journey map: the notes strip as wide as the map below it */
+      .jmap > img:first-child { left: 2.87% !important; width: 94.26% !important; top: 14% !important; }
+    }
+  </style>
 </head>
-<body class="theme-dark">
+<body class="theme-dark pt">
 
 <!-- Case studies sit under Work, so the Home button shows as selected -->
 <nav class="nav" aria-label="Main">
@@ -64,18 +117,14 @@
          sizes="(max-width: 640px) calc(100vw - 32px), calc(100vw - 96px)" alt="Petalite charge post with the charging screen" width="1673" height="966" fetchpriority="high" decoding="async">
   </figure>
 
-  <section class="blocks grid case-text" aria-label="Case study">
+  <section class="blocks grid case-text" aria-label="Case study" data-pt="#292f32">
     <div class="block block--wide">
-      <h2 class="label">Big Picture</h2>
-      <div class="prose"><p>Petalite developed a state-of-the-art charging device that needed a driver UI to match. I designed a driver experience that keeps drivers oriented throughout every step of their charging experience.</p></div>
+      <h2 class="label">Big picture</h2>
+      <div class="prose"><p>Petalite developed a state-of-the-art charging device that needed a driver UI to match.</p></div>
     </div>
     <div class="block block--wide">
       <h2 class="label">Role</h2>
       <div class="prose"><p>Working hands-on as Design Director, I set the visual direction, defined the overall experience, designed the interface and managed client needs. Leading a small team, I focused on building trust and keeping the client team close to the process each step of the way.</p></div>
-    </div>
-    <div class="block block--wide">
-      <h2 class="label">Approach</h2>
-      <div class="prose"><p>We ran surveys, visited charging bays and mapped a driver-first journey map which served as a shared canvas for identifying pain points, moments of delight, and design opportunities. From that we were able to design a flow and design system that was clear, simple and scalable.</p></div>
     </div>
     <div class="block block--wide">
       <h2 class="label">Outcome</h2>
@@ -87,105 +136,92 @@
     </div>
   </section>
 
-  <!-- Case images (Figma: Case/Petalite → page-stack, panels 1–19). 160px below the text,
-       32px between. Screens: 960 wide, 16px corners, 1px white 15% inside stroke. -->
-  <section class="case-media" aria-label="Case images">
-    <!-- Figma order: 1, 4 (UI animation), 17 (payment), 2, 3 -->
-    <div class="layered" style="--ratio: 1673 / 966; --layer-bg: #30383b; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
+  <!-- Story sections (SR layout): Driver journey, Modular system, Touchpoints.
+       The ground drifts between muted greens and blues as each section arrives (data-pt). -->
+  <section class="case-media case-media--story" aria-label="Case images">
+    <div class="grid media-text" data-pt="#31383c">
+      <div class="block block--wide">
+        <h2 class="label">Driver journey</h2>
+        <div class="prose"><p>We ran surveys, visited charging bays and mapped a driver-first journey, a shared canvas for identifying pain points, moments of delight and design opportunities.</p><p class="p-then">I designed a driver experience that keeps drivers oriented through every step of charging.</p></div>
+      </div>
+    </div>
+    <!-- Journey map (Figma slot 14): one standard full-width panel (1673 × 966, 10% ground) holding
+         two images at their Figma positions: sticky notes (transparent PNG) and the white map (JPEG) -->
+    <div class="jmap">
+      <img style="left: 8.55%; top: 16.77%; width: 83.03%;" src="img/petalite/journey-top-1x.png" srcset="img/petalite/journey-top-1x.png 1389w, img/petalite/journey-top-2x.png 2778w"
+           sizes="(max-width: 640px) 80vw, 80vw" alt="Journey map findings: pain points, moments of delight and opportunities at each step" width="1389" height="104" loading="lazy" decoding="async">
+      <img style="left: 2.87%; top: 38.61%; width: 94.26%; border-radius: 0.5% / 1.8%;" src="img/petalite/journey-map-1x.jpg" srcset="img/petalite/journey-map-1x.jpg 1577w, img/petalite/journey-map-2x.jpg 3154w"
+           sizes="(max-width: 640px) 92vw, 92vw" alt="Driver journey map: each step of charging with photos and notes" width="1577" height="431" loading="lazy" decoding="async">
+    </div>
+    <div class="layered" style="--ratio: 1673 / 966; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
       <img class="layered__fg" src="img/petalite/s1-1x.jpg" srcset="img/petalite/s1-1x.jpg 960w, img/petalite/s1-2x.jpg 1920w"
            sizes="(max-width: 1100px) 88vw, 55vw" alt="Charge post home screen with both connectors ready" width="960" height="600" loading="lazy" decoding="async">
     </div>
-
-    <!-- 4: UI animation (same video as the Home card) -->
-    <div class="layered" style="--ratio: 1673 / 966; --layer-bg: #30383b; --fg-w: 57.38%; --fg-ratio: 960 / 588; --fg-radius: 1.667% / 2.721%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
-      <video class="layered__fg" poster="img/intro-poster.jpg?v=2" data-autoplay muted loop playsinline preload="none" aria-label="Charging animation on the post screen">
-        <source src="video/intro-hevc.mp4" type='video/mp4; codecs="hvc1"'>
-        <source src="video/intro-h264.mp4" type="video/mp4">
+    <!-- UI animation: the Home card video with "Welcome" cut, so it runs start > card pulls in > charging -->
+    <div class="layered" style="--ratio: 1673 / 966; --fg-w: 57.38%; --fg-ratio: 960 / 588; --fg-radius: 1.667% / 2.721%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
+      <video class="layered__fg" poster="img/petalite/intro-nowelcome-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Charging animation on the post screen: the car card pulls in and starts charging">
+        <source src="video/intro-nowelcome-hevc.mp4" type='video/mp4; codecs="hvc1"'>
+        <source src="video/intro-nowelcome-h264.mp4" type="video/mp4">
       </video>
     </div>
-
-    <!-- 17: payment options -->
-    <div class="layered" style="--ratio: 1673 / 966; --layer-bg: #30383b; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
+    <div class="layered" style="--ratio: 1673 / 966; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
       <img class="layered__fg" src="img/petalite/s17-1x.jpg" srcset="img/petalite/s17-1x.jpg 960w, img/petalite/s17-2x.jpg 1920w"
            sizes="(max-width: 1100px) 88vw, 55vw" alt="Choosing how to pay: bank card, app or RFID" width="960" height="600" loading="lazy" decoding="async">
     </div>
-
-    <div class="layered" style="--ratio: 1673 / 966; --layer-bg: #30383b; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
+    <div class="layered" style="--ratio: 1673 / 966; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
       <img class="layered__fg" src="img/petalite/s2-1x.jpg" srcset="img/petalite/s2-1x.jpg 960w, img/petalite/s2-2x.jpg 1920w"
            sizes="(max-width: 1100px) 88vw, 55vw" alt="Charging on connector 2 while connector 1 is ready" width="960" height="600" loading="lazy" decoding="async">
     </div>
-    <div class="layered" style="--ratio: 1673 / 966; --layer-bg: #30383b; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
+    <div class="layered" style="--ratio: 1673 / 966; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
       <img class="layered__fg" src="img/petalite/s3-1x.jpg" srcset="img/petalite/s3-1x.jpg 960w, img/petalite/s3-2x.jpg 1920w"
            sizes="(max-width: 1100px) 88vw, 55vw" alt="Connector 1 charging: speed, energy and cost" width="960" height="600" loading="lazy" decoding="async">
     </div>
-
-    <!-- 5: charge progress, connecting, vehicle -->
-    <div class="media-trio">
-      <div class="layered layered--outline" style="--ratio: 536.3 / 700; --ratio-sm: 536.3 / 700; --layer-bg: #2a2f33; --fg-w: 79.62%; --fg-ratio: 427 / 418; --fg-w-sm: 79.62%;">
-        <img class="layered__fg" src="img/petalite/charge-1x.jpg" srcset="img/petalite/charge-1x.jpg 427w, img/petalite/charge-2x.jpg 802w"
-             sizes="(max-width: 640px) 76vw, 25vw" alt="Charge progress: 9 minutes to 80%" loading="lazy" decoding="async">
-      </div>
-      <div class="layered layered--outline" style="--ratio: 536.3 / 700; --ratio-sm: 536.3 / 700; --layer-bg: #262b2f; /* matches the video ground as rendered */ --fg-w: 63.96%; --fg-ratio: 532 / 684; --fg-w-sm: 63.96%;">
-        <video class="layered__fg" poster="img/petalite/connect-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Connecting animation" src="video/petalite/connect.mp4"></video>
-      </div>
-      <div class="layered layered--outline" style="--ratio: 536.3 / 700; --ratio-sm: 536.3 / 700; --layer-bg: #2a2f33; --fg-w: 79.78%; --fg-ratio: 389 / 392; --fg-w-sm: 79.78%; /* Figma 389 wide, +10% on request */">
-        <img class="layered__fg" src="img/petalite/car-1x.jpg" srcset="img/petalite/car-1x.jpg 389w, img/petalite/car-2x.jpg 778w"
-             sizes="(max-width: 640px) 77vw, 25vw" alt="Vehicle detected: Tesla Model S" loading="lazy" decoding="async">
-      </div>
+    <!-- 20: thank you / complete summary (exported square; 16px corners in CSS like the others) -->
+    <div class="layered" style="--ratio: 1673 / 966; --fg-w: 57.38%; --fg-ratio: 960 / 600; --fg-radius: 1.667% / 2.667%; --fg-outline: 1px solid var(--stroke-soft); --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
+      <img class="layered__fg" src="img/petalite/s20-1x.jpg" srcset="img/petalite/s20-1x.jpg 960w, img/petalite/s20-2x.jpg 1920w"
+           sizes="(max-width: 1100px) 88vw, 55vw" alt="Thanks for charging: cost, time and energy, a QR code for a digital receipt and a quick rating" width="960" height="600" loading="lazy" decoding="async">
     </div>
 
-    <!-- 6: charging speed (video), connector status, offline post. Figma places the offline
-         image 12.5px low; matched here (--fg-cy). -->
-    <div class="media-trio">
-      <div class="layered layered--outline" style="--ratio: 536.3 / 700; --ratio-sm: 536.3 / 700; --layer-bg: #31363a; /* matches the video ground as rendered */ --fg-w: 67.13%; --fg-ratio: 1080 / 1406; --fg-w-sm: 67.13%;">
-        <video class="layered__fg" poster="img/petalite/box-data-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Charging speed readout counting up" src="video/petalite/box-data.mp4"></video>
-      </div>
-      <div class="layered layered--outline" style="--ratio: 536.3 / 700; --ratio-sm: 536.3 / 700; --layer-bg: #2a2f33; --fg-w: 67.12%; --fg-ratio: 360 / 157; --fg-w-sm: 67.12%;">
-        <img class="layered__fg" src="img/petalite/connector-1x.png" srcset="img/petalite/connector-1x.png 360w, img/petalite/connector-2x.png 720w"
-             sizes="(max-width: 640px) 64vw, 21vw" alt="Connector 1 available (CCS2)" width="360" height="157" loading="lazy" decoding="async">
-      </div>
-      <div class="layered layered--outline" style="--ratio: 536.3 / 700; --ratio-sm: 536.3 / 700; --layer-bg: #2a2f33; --fg-w: 70.67%; --fg-ratio: 379 / 445; --fg-w-sm: 70.67%; --fg-cy: 51.79%;">
-        <img class="layered__fg" src="img/petalite/bays-1x.jpg" srcset="img/petalite/bays-1x.jpg 379w, img/petalite/bays-2x.jpg 758w"
-             sizes="(max-width: 640px) 70vw, 22vw" alt="Charge post offline message" loading="lazy" decoding="async">
+    <div class="grid media-text" data-pt="#31383c">
+      <div class="block block--wide">
+        <h2 class="label">Modular system</h2>
+        <div class="prose"><p>Our modular design system allowed for error states, messaging and further scalability for any information that was needed in the future.</p><p class="p-then">It also meant the whole UI could be branded in a different colour scheme to sell to other providers.</p></div>
       </div>
     </div>
-
-    <!-- 18: bay status from above (video), button states -->
-    <div class="media-pair">
-      <div class="layered layered--outline" style="--ratio: 821 / 700; --layer-bg: #3a4044; /* matches the video ground as rendered */ --fg-h: calc(100% - 2px); --fg-ratio: 1 / 1; --ratio-sm: 1 / 1; --fg-h-sm: calc(100% - 2px); /* sits inside the 1px stroke */ --fg-radius: 7px; /* its own corners, 1px inside the panel's 8 */">
-        <!-- no poster: the video is small (0.6 MB), so it loads up front and shows its own first
-             frame (#t) wherever it can't play yet, e.g. iPhone Low Power Mode -->
-        <video class="layered__fg" data-autoplay muted loop playsinline preload="auto" aria-label="Both bays charging, seen from above" src="video/petalite/bays.mp4#t=0.001"></video>
+    <!-- One bento, one scale: every module at its Figma size relative to a 536-wide tile -->
+    <div class="mods">
+      <div class="mod" style="--w: 253;"><img src="img/petalite/charge-v2-1x.png" srcset="img/petalite/charge-v2-1x.png 1x, img/petalite/charge-v2-2x.png 2x" alt="Charge progress on bay 1: 59%, 53 minutes to bulk" loading="lazy" decoding="async"></div>
+      <div class="mod mod--connect" style="--w: 343; --tile: #262b2f;"><video poster="img/petalite/connect-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Connecting animation" src="video/petalite/connect.mp4"></video></div>
+      <!-- Vehicle: Figma's vector outline (slot 5, Group 274) with the name in HTML, set like "Connecting..."
+           in the tile beside it (same size, same baseline). The blue dot pops in when the tile scrolls into view -->
+      <div class="mod mod--car" role="img" aria-label="Vehicle detected: Tesla Model S">
+        <div class="car" aria-hidden="true"><img src="img/petalite/car-outline.svg" alt="" width="261" height="128"><i class="car__dot"></i></div>
+        <p class="car__name" aria-hidden="true">Tesla Model S</p>
       </div>
-      <div class="layered layered--outline" style="--ratio: 821 / 700; --layer-bg: #2a2f33; --fg-w: 91.41%; --fg-ratio: 750 / 392; --ratio-sm: 1 / 1; --fg-w-sm: 92%;">
-        <img class="layered__fg" src="img/petalite/btns-1x.jpg" srcset="img/petalite/btns-1x.jpg 750w, img/petalite/btns-2x.jpg 1500w"
-             sizes="(max-width: 640px) 92vw, 46vw" alt="Status button states" loading="lazy" decoding="async">
+      <!-- Charging speed: rebuilt in HTML (was a video) so it sits on the exact tile colour and counts
+           slower over a smaller range. Sizes from the video frame; left edge lines up with the charge lines above -->
+      <div class="mod mod--speed" role="img" aria-label="Charging speed (max) counting up to 367 kW">
+        <div class="spd" aria-hidden="true"><p class="spd__label">Charging Speed (max)</p><p class="spd__value"><span class="spd__num">367</span><span class="spd__unit">kW</span></p></div>
       </div>
+      <div class="mod" style="--w: 360;"><img src="img/petalite/connector-1x.png" srcset="img/petalite/connector-1x.png 1x, img/petalite/connector-2x.png 2x" alt="Connector 1 available (CCS2)" loading="lazy" decoding="async"></div>
+      <div class="mod" style="--w: 379; --cy: 51.79%;"><img src="img/petalite/bays-1x.jpg" srcset="img/petalite/bays-1x.jpg 1x, img/petalite/bays-2x.jpg 2x" alt="Charge post offline message" loading="lazy" decoding="async"></div>
+      <div class="mod mod--fill" style="--tile: #3a4044;"><video data-autoplay muted loop playsinline preload="auto" aria-label="Both bays charging, seen from above" src="video/petalite/bays.mp4#t=0.001"></video></div>
+      <div class="mod mod--wide mod--btns" style="--w: 750;"><img src="img/petalite/btns-1x.jpg" srcset="img/petalite/btns-1x.jpg 1x, img/petalite/btns-2x.jpg 2x" alt="Status button states" loading="lazy" decoding="async"></div>
+      <div class="mod mod--wide" style="--w: 600; --tile: #30383b;"><img src="img/petalite/modal-1x.jpg" srcset="img/petalite/modal-1x.jpg 1x, img/petalite/modal-2x.jpg 2x" alt="Stop charging confirmation" loading="lazy" decoding="async"></div>
+      <div class="mod" style="--w: 504; --tile: #30383b;"><img src="img/petalite/help-1x.jpg" srcset="img/petalite/help-1x.jpg 1x, img/petalite/help-2x.jpg 2x" alt="Charger information panel" loading="lazy" decoding="async"></div>
     </div>
 
-    <!-- 8: charger information, stop-charging confirmation -->
-    <div class="media-pair">
-      <div class="layered layered--outline" style="--ratio: 821 / 700; --layer-bg: #2a2f33; --fg-w: 61.43%; --fg-ratio: 504 / 441; --fg-radius: 1.587% / 1.814%; --ratio-sm: 1 / 1; --fg-w-sm: 80%;">
-        <img class="layered__fg" src="img/petalite/help-1x.jpg" srcset="img/petalite/help-1x.jpg 504w, img/petalite/help-2x.jpg 1008w"
-             sizes="(max-width: 640px) 80vw, 31vw" alt="Charger information panel" loading="lazy" decoding="async">
-      </div>
-      <div class="layered layered--outline" style="--ratio: 821 / 700; --layer-bg: #2a2f33; --fg-w: 73.13%; --fg-ratio: 600 / 385; --fg-radius: 1.333% / 2.078%; --ratio-sm: 1 / 1; --fg-w-sm: 88%;">
-        <img class="layered__fg" src="img/petalite/modal-1x.jpg" srcset="img/petalite/modal-1x.jpg 600w, img/petalite/modal-2x.jpg 1200w"
-             sizes="(max-width: 640px) 88vw, 37vw" alt="Stop charging confirmation" loading="lazy" decoding="async">
+    <div class="grid media-text" data-pt="#292f32">
+      <div class="block block--wide">
+        <h2 class="label">Touchpoints</h2>
+        <div class="prose"><p>The UI and LED lighting on the post were designed to be in sync, matching timings and proportions.</p><p class="p-then">We created flow diagrams to document sync timings, and our mobile UX enabled drivers to see their charge progress on the go and grab a receipt.</p></div>
       </div>
     </div>
-
-    <!-- 14: journey map -->
-    <img class="media-img" src="img/petalite/journey-1x.jpg" srcset="img/petalite/journey-1x.jpg 1673w, img/petalite/journey-2x.jpg 3346w"
-         sizes="(max-width: 640px) calc(100vw - 32px), calc(100vw - 96px)" alt="Driver journey map: pain points, moments of delight and opportunities" width="1673" height="966" loading="lazy" decoding="async">
-
-    <!-- 15: 3D charge post film by R/AD (was the hero), cropped to the hero's 1673 × 966 -->
+    <!-- 3D charge post film by R/AD, cropped to 1673 × 966 -->
     <video class="media-img" style="aspect-ratio: 1673 / 966; object-fit: cover;" poster="img/petalite/hero-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Petalite charge post, 3D film by R/AD">
       <source src="video/petalite/hero-hevc.mp4" type='video/mp4; codecs="hvc1"'>
       <source src="video/petalite/hero-h264.mp4" type="video/mp4">
     </video>
-
-    <!-- 19: flow charts -->
     <div class="media-pair">
       <img class="media-img media-img--outline" src="img/petalite/flow-a-1x.jpg" srcset="img/petalite/flow-a-1x.jpg 821w, img/petalite/flow-a-2x.jpg 1641w"
            sizes="(max-width: 640px) calc(100vw - 32px), 47vw" alt="Step by step flow chart" width="821" height="700" loading="lazy" decoding="async">
@@ -237,5 +273,50 @@
 </div>
 
 <script src="js/main.js?v=6"></script>
+<script>
+  // Vehicle tile: the blue dot pops in each time the tile comes into view
+  (function () {
+    var el = document.querySelector('.mod--car'); if (!el) return;
+    if (!('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { el.classList.toggle('is-in', e.isIntersecting); }); }, { threshold: 0.6 }).observe(el);
+  })();
+</script>
+<script>
+  // Speed module: counts 352 → 367 kW over 6s (ease-out) when it comes into view, then drifts
+  // 366–368 like a live reading. Restarts each time it comes back into view.
+  (function () {
+    var el = document.querySelector('.spd__num'); if (!el) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    var raf, drift, from = 352, to = 367, dur = 6000;
+    function run() {
+      clearInterval(drift); cancelAnimationFrame(raf);
+      var t0 = performance.now();
+      (function step(now) {
+        var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(from + (to - from) * e);
+        if (p < 1) raf = requestAnimationFrame(step);
+        else drift = setInterval(function () { el.textContent = to + [-1, 0, 0, 1][Math.floor(Math.random() * 4)]; }, 1600);
+      })(t0);
+    }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) run(); else { clearInterval(drift); cancelAnimationFrame(raf); el.textContent = from; } });
+    }, { threshold: 0.4 }).observe(el.closest('.mod'));
+  })();
+</script>
+<script>
+  // Ground colour follows the last marked section above 55% of the screen
+  (function () {
+    var marks = [].slice.call(document.querySelectorAll('[data-pt]')), cur;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
+    function pick() {
+      var mid = innerHeight * 0.55, c = marks[0].dataset.pt;
+      marks.forEach(function (m) { if (m.getBoundingClientRect().top < mid) c = m.dataset.pt; });
+      if (c === cur) return; cur = c;
+      document.documentElement.style.setProperty('--pt-bg', c); document.body.style.setProperty('--pt-bg', c); meta.content = c;
+    }
+    addEventListener('scroll', pick, { passive: true }); pick();
+  })();
+</script>
 </body>
 </html>
