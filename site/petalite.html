@@ -62,6 +62,9 @@
     .mod > img, .mod > video { position: absolute; left: 50%; top: var(--cy, 50%); translate: -50% -50%; display: block;
       width: calc(var(--w) / var(--tw, 536) * 88%); height: auto; }
     .mod--wide { --tw: 1104; }
+    /* modal UI: floats as a card on the standard tile ground */
+    .mod--float > img { border-radius: 12px;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.18), 0 20px 48px rgb(0 0 0 / 0.32); }
     .mod--fill > video { width: auto; height: 100%; }
     /* Connecting film: its ground renders a shade off the tile on some screens, so feather its edges away */
     .mod--connect > video { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
@@ -207,8 +210,8 @@
       <div class="mod" style="--w: 379; --cy: 51.79%;"><img src="img/petalite/bays-1x.jpg" srcset="img/petalite/bays-1x.jpg 1x, img/petalite/bays-2x.jpg 2x" alt="Charge post offline message" loading="lazy" decoding="async"></div>
       <div class="mod mod--fill" style="--tile: #3a4044;"><video data-autoplay muted loop playsinline preload="auto" aria-label="Both bays charging, seen from above" src="video/petalite/bays.mp4#t=0.001"></video></div>
       <div class="mod mod--wide mod--btns" style="--w: 750;"><img src="img/petalite/btns-1x.jpg" srcset="img/petalite/btns-1x.jpg 1x, img/petalite/btns-2x.jpg 2x" alt="Status button states" loading="lazy" decoding="async"></div>
-      <div class="mod mod--wide" style="--w: 600; --tile: #30383b;"><img src="img/petalite/modal-1x.jpg" srcset="img/petalite/modal-1x.jpg 1x, img/petalite/modal-2x.jpg 2x" alt="Stop charging confirmation" loading="lazy" decoding="async"></div>
-      <div class="mod" style="--w: 504; --tile: #30383b;"><img src="img/petalite/help-1x.jpg" srcset="img/petalite/help-1x.jpg 1x, img/petalite/help-2x.jpg 2x" alt="Charger information panel" loading="lazy" decoding="async"></div>
+      <div class="mod mod--wide mod--float" style="--w: 600;"><img src="img/petalite/modal-1x.jpg" srcset="img/petalite/modal-1x.jpg 1x, img/petalite/modal-2x.jpg 2x" alt="Stop charging confirmation" loading="lazy" decoding="async"></div>
+      <div class="mod mod--float" style="--w: 504;"><img src="img/petalite/help-1x.jpg" srcset="img/petalite/help-1x.jpg 1x, img/petalite/help-2x.jpg 2x" alt="Charger information panel" loading="lazy" decoding="async"></div>
     </div>
 
     <div class="grid media-text" data-pt="#292f32">
