@@ -64,7 +64,7 @@
     .mod--wide { --tw: 1104; }
     /* modal UI: floats as a card on the standard tile ground */
     .mod--float > img { border-radius: 12px;
-      box-shadow: 0 2px 6px rgb(0 0 0 / 0.18), 0 20px 48px rgb(0 0 0 / 0.32); }
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1), 0 20px 48px rgb(0 0 0 / 0.1); }
     .mod--fill > video { width: auto; height: 100%; }
     /* Connecting film: its ground renders a shade off the tile on some screens, so feather its edges away */
     .mod--connect > video { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
@@ -87,6 +87,7 @@
       scale: 0; opacity: 0; transition: scale 0.55s cubic-bezier(.34, 1.7, .5, 1), opacity 0.25s ease; transition-delay: 0.3s; }
     .mod--car.is-in .car__dot { scale: 1; opacity: 0.75; }
     @media (prefers-reduced-motion: reduce) { .car__dot { scale: 1; opacity: 0.75; transition: none; } }
+    .mod--offline > img.offline { left: 50%; top: calc(50% - 4.43cqw); width: 36.5cqw; translate: -50% -50%; }
     .car__name { position: absolute; left: 0; right: 0; top: calc(50% + 27.15cqw); translate: 0 -0.8635em; margin: 0; text-align: center;
       font: 600 4.1cqw / 1 Inter, system-ui, sans-serif; color: #fafafa; white-space: nowrap; }
     @media (max-width: 640px) {
@@ -207,7 +208,11 @@
         <div class="spd" aria-hidden="true"><p class="spd__label">Charging Speed (max)</p><p class="spd__value"><span class="spd__num">367</span><span class="spd__unit">kW</span></p></div>
       </div>
       <div class="mod" style="--w: 360;"><img src="img/petalite/connector-1x.png" srcset="img/petalite/connector-1x.png 1x, img/petalite/connector-2x.png 2x" alt="Connector 1 available (CCS2)" loading="lazy" decoding="async"></div>
-      <div class="mod" style="--w: 379; --cy: 51.79%;"><img src="img/petalite/bays-1x.jpg" srcset="img/petalite/bays-1x.jpg 1x, img/petalite/bays-2x.jpg 2x" alt="Charge post offline message" loading="lazy" decoding="async"></div>
+      <!-- Offline: the icon cropped from the old offline screen, larger, centred like the car; name set like "Tesla Model S" -->
+      <div class="mod mod--car mod--offline" role="img" aria-label="Charge post offline">
+        <img class="offline" src="img/petalite/offline-1x.jpg" srcset="img/petalite/offline-1x.jpg 1x, img/petalite/offline-2x.jpg 2x" alt="" width="199" height="201" loading="lazy" decoding="async">
+        <p class="car__name" aria-hidden="true">Charge post offline</p>
+      </div>
       <div class="mod mod--fill" style="--tile: #3a4044;"><video data-autoplay muted loop playsinline preload="auto" aria-label="Both bays charging, seen from above" src="video/petalite/bays.mp4#t=0.001"></video></div>
       <div class="mod mod--wide mod--btns" style="--w: 750;"><img src="img/petalite/btns-1x.jpg" srcset="img/petalite/btns-1x.jpg 1x, img/petalite/btns-2x.jpg 2x" alt="Status button states" loading="lazy" decoding="async"></div>
       <div class="mod mod--wide mod--float" style="--w: 600;"><img src="img/petalite/modal-1x.jpg" srcset="img/petalite/modal-1x.jpg 1x, img/petalite/modal-2x.jpg 2x" alt="Stop charging confirmation" loading="lazy" decoding="async"></div>
