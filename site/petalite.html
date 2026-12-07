@@ -66,9 +66,28 @@
     .mod--float > img { border-radius: 12px;
       box-shadow: 0 2px 6px rgb(0 0 0 / 0.1), 0 20px 48px rgb(0 0 0 / 0.1); }
     .mod--fill > video { width: auto; height: 100%; }
-    /* Connecting film: its ground renders a shade off the tile on some screens, so feather its edges away */
-    .mod--connect > video { -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent);
-      -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 94%, transparent); mask-composite: intersect; }
+    /* Connecting: rebuilt from the old film, measured frame by frame (6s loop, sizes in units of the 289px ring).
+       Disc breathes, bolt fades and narrows, disc shrinks out as a gradient ring fades in; a highlight sweeps
+       1.25 turns round the ring while it breathes; the disc grows back into the ring and the bolt flips in. */
+    @property --hl { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    @property --ha { syntax: '<number>'; inherits: false; initial-value: 0; }
+    .conn { position: absolute; left: 50%; top: calc(50% - 4.36cqw); width: 30.59cqw; aspect-ratio: 1; translate: -50% -50%; }
+    .conn > i { position: absolute; inset: 0; border-radius: 50%; animation: 6s linear infinite; }
+    .conn__disc { display: grid; place-items: center; background: linear-gradient(45deg, rgb(12 203 246), rgb(0 221 102)); animation-name: conn-disc !important; }
+    .conn__disc svg { width: 17.38%; margin-left: -0.7%; overflow: visible; fill: rgb(0 0 0 / 0.67); stroke: rgb(0 0 0 / 0.67); stroke-width: 2.4; stroke-linejoin: round; animation: conn-bolt 6s linear infinite; }
+    .conn__ring { padding: 1.14%; --hl: 30deg; --ha: 0;
+      background: conic-gradient(from calc(var(--hl) - 50deg), rgb(255 255 255 / 0), rgb(255 255 255 / calc(0.48 * var(--ha))) 35deg 65deg, rgb(255 255 255 / 0) 100deg, rgb(255 255 255 / 0)),
+        linear-gradient(45deg, rgb(50 194 240), rgb(35 205 178));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation-name: conn-ring, conn-hl !important; }
+    @keyframes conn-disc { 0.0% { scale: 0.9758; opacity: 1; } 4.167% { scale: 0.9827; opacity: 1; } 8.333% { scale: 0.9862; opacity: 1; } 12.5% { scale: 0.981; opacity: 1; } 15.0% { scale: 0.9758; opacity: 1; } 16.667% { scale: 0.9723; opacity: 0.91; } 17.217% { scale: 0.9723; opacity: 0.87; } 17.783% { scale: 0.972; opacity: 0.83; } 18.333% { scale: 0.971; opacity: 0.77; } 18.883% { scale: 0.97; opacity: 0.71; } 19.45% { scale: 0.968; opacity: 0.66; } 20.0% { scale: 0.9655; opacity: 0.6; } 20.55% { scale: 0.961; opacity: 0.53; } 21.117% { scale: 0.955; opacity: 0.47; } 21.667% { scale: 0.948; opacity: 0.41; } 22.217% { scale: 0.945; opacity: 0.34; } 22.783% { scale: 0.941; opacity: 0.29; } 23.333% { scale: 0.934; opacity: 0.23; } 23.883% { scale: 0.931; opacity: 0.18; } 24.45% { scale: 0.927; opacity: 0.13; } 25.0% { scale: 0.924; opacity: 0.09; } 25.55% { scale: 0.92; opacity: 0.06; } 26.117% { scale: 0.917; opacity: 0.036; } 26.667% { scale: 0.915; opacity: 0.015; } 27.217% { scale: 0.913; opacity: 0; } 56.333% { scale: 0.845; opacity: 0; } 56.667% { scale: 0.851; opacity: 0.036; } 57.217% { scale: 0.869; opacity: 0.095; } 57.783% { scale: 0.882; opacity: 0.17; } 58.333% { scale: 0.893; opacity: 0.26; } 58.883% { scale: 0.907; opacity: 0.37; } 59.45% { scale: 0.92; opacity: 0.48; } 60.0% { scale: 0.931; opacity: 0.59; } 60.55% { scale: 0.934; opacity: 0.69; } 61.117% { scale: 0.941; opacity: 0.79; } 61.667% { scale: 0.952; opacity: 0.88; } 62.217% { scale: 0.958; opacity: 0.95; } 62.783% { scale: 0.965; opacity: 0.99; } 63.333% { scale: 0.969; opacity: 1; } 63.883% { scale: 0.972; opacity: 1; } 64.45% { scale: 0.976; opacity: 1; } 65.0% { scale: 0.979; opacity: 1; } 73.333% { scale: 0.979; opacity: 1; } 75.0% { scale: 0.9775; opacity: 1; } 78.333% { scale: 0.9758; opacity: 1; } 80.0% { scale: 0.972; opacity: 1; } 81.667% { scale: 0.969; opacity: 1; } 83.333% { scale: 0.9654; opacity: 1; } 91.667% { scale: 0.9654; opacity: 1; } 93.333% { scale: 0.969; opacity: 1; } 96.667% { scale: 0.972; opacity: 1; } 98.333% { scale: 0.974; opacity: 1; } 100.0% { scale: 0.9758; opacity: 1; } }
+    @keyframes conn-ring { 0.0% { scale: 0.985; opacity: 0; } 20.0% { scale: 0.985; opacity: 0; } 20.55% { scale: 0.988; opacity: 0.17; } 21.117% { scale: 0.99; opacity: 0.22; } 21.667% { scale: 0.99; opacity: 0.27; } 22.217% { scale: 0.99; opacity: 0.32; } 22.783% { scale: 0.99; opacity: 0.36; } 23.333% { scale: 0.99; opacity: 0.42; } 23.883% { scale: 0.991; opacity: 0.49; } 24.45% { scale: 0.992; opacity: 0.56; } 25.0% { scale: 0.993; opacity: 0.62; } 25.55% { scale: 0.994; opacity: 0.67; } 26.117% { scale: 0.995; opacity: 0.72; } 26.667% { scale: 0.9965; opacity: 0.77; } 27.217% { scale: 0.998; opacity: 0.8; } 27.783% { scale: 0.999; opacity: 0.83; } 28.333% { scale: 1; opacity: 0.88; } 30.0% { scale: 1; opacity: 0.95; } 31.667% { scale: 1; opacity: 1; } 36.667% { scale: 1; opacity: 1; } 38.333% { scale: 0.995; opacity: 1; } 40.0% { scale: 0.993; opacity: 1; } 41.667% { scale: 0.986; opacity: 1; } 43.333% { scale: 0.983; opacity: 1; } 45.0% { scale: 0.976; opacity: 1; } 46.667% { scale: 0.971; opacity: 1; } 48.333% { scale: 0.9654; opacity: 1; } 51.667% { scale: 0.9654; opacity: 1; } 53.333% { scale: 0.972; opacity: 1; } 55.0% { scale: 0.9775; opacity: 1; } 56.667% { scale: 0.983; opacity: 1; } 58.333% { scale: 0.988; opacity: 1; } 60.0% { scale: 0.993; opacity: 1; } 61.667% { scale: 0.997; opacity: 1; } 63.333% { scale: 1; opacity: 1; } 66.667% { scale: 0.998; opacity: 1; } 68.333% { scale: 0.994; opacity: 1; } 70.0% { scale: 0.989; opacity: 1; } 71.667% { scale: 0.983; opacity: 1; } 73.333% { scale: 0.979; opacity: 1; } 73.667% { scale: 0.979; opacity: 0; } 100.0% { scale: 0.985; opacity: 0; } }
+    @keyframes conn-hl { 0.0% { --hl: 30deg; --ha: 0; } 27.5% { --hl: 30deg; --ha: 0; } 28.333% { --hl: 30deg; --ha: 0.3; } 30.0% { --hl: 35deg; --ha: 0.65; } 31.667% { --hl: 45deg; --ha: 1; } 33.333% { --hl: 75deg; --ha: 1; } 35.0% { --hl: 85deg; --ha: 1; } 36.667% { --hl: 120deg; --ha: 1; } 38.333% { --hl: 150deg; --ha: 1; } 40.0% { --hl: 210deg; --ha: 1; } 41.667% { --hl: 270deg; --ha: 1; } 43.333% { --hl: 330deg; --ha: 1; } 45.0% { --hl: 365deg; --ha: 1; } 46.667% { --hl: 405deg; --ha: 1; } 48.333% { --hl: 435deg; --ha: 1; } 50.0% { --hl: 450deg; --ha: 1; } 51.667% { --hl: 465deg; --ha: 0.85; } 53.333% { --hl: 470deg; --ha: 0.55; } 55.0% { --hl: 472deg; --ha: 0.45; } 56.667% { --hl: 478deg; --ha: 0.3; } 58.333% { --hl: 480deg; --ha: 0; } 100.0% { --hl: 480deg; --ha: 0; } }
+    @keyframes conn-bolt { 0.0% { opacity: 1; scale: 1 1; } 15.0% { opacity: 1; scale: 1 1; } 15.55% { opacity: 0.94; scale: 1 1; } 16.117% { opacity: 0.89; scale: 1 1; } 16.667% { opacity: 0.82; scale: 1 1; } 17.217% { opacity: 0.74; scale: 1 1; } 17.783% { opacity: 0.61; scale: 0.99 1; } 18.333% { opacity: 0.54; scale: 0.97 1; } 18.883% { opacity: 0.42; scale: 0.93 1; } 19.45% { opacity: 0.33; scale: 0.87 1; } 20.0% { opacity: 0.25; scale: 0.8 1; } 20.55% { opacity: 0.18; scale: 0.72 1; } 21.667% { opacity: 0; scale: 0.6 1; } 60.0% { opacity: 0; scale: -0.45 1; } 60.55% { opacity: 0.05; scale: -0.3 1; } 61.117% { opacity: 0.1; scale: -0.18 1; } 61.667% { opacity: 0.19; scale: 0.02 1; } 62.217% { opacity: 0.3; scale: 0.31 1; } 62.783% { opacity: 0.4; scale: 0.53 1; } 63.333% { opacity: 0.5; scale: 0.69 1; } 63.883% { opacity: 0.61; scale: 0.82 1; } 64.45% { opacity: 0.71; scale: 0.92 1; } 65.0% { opacity: 0.79; scale: 0.98 1; } 65.55% { opacity: 0.86; scale: 1 1; } 66.117% { opacity: 0.94; scale: 1 1; } 66.667% { opacity: 0.96; scale: 1 1; } 67.783% { opacity: 1; scale: 1 1; } 100.0% { opacity: 1; scale: 1 1; } }
+    .conn__dot { animation: conn-dot 1.2s linear infinite backwards; } .conn__dot:first-child { margin-left: 0.11cqw; }
+    .conn__dot:nth-child(2) { animation-delay: 0.16s; } .conn__dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes conn-dot { 0% { opacity: 0.68; } 8.33% { opacity: 0.85; } 16.67% { opacity: 0.97; } 25%, 41.67% { opacity: 1; } 50% { opacity: 0.92; } 58.33% { opacity: 0.77; } 66.67%, 100% { opacity: 0.68; } }
+    @media (prefers-reduced-motion: reduce) { .conn > i, .conn__disc svg, .conn__dot { animation: none !important; } .conn__ring { opacity: 0; } }
     /* the bays film fills its tile, so draw the 1px faded stroke on top of it */
     .mod--fill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--stroke-soft); pointer-events: none; }
     /* speed module: units of the tile width (cqw); text from the old video frame (Inter) */
@@ -195,7 +214,15 @@
     <!-- One bento, one scale: every module at its Figma size relative to a 536-wide tile -->
     <div class="mods">
       <div class="mod" style="--w: 253;"><img src="img/petalite/charge-v2-1x.png" srcset="img/petalite/charge-v2-1x.png 1x, img/petalite/charge-v2-2x.png 2x" alt="Charge progress on bay 1: 59%, 53 minutes to bulk" loading="lazy" decoding="async"></div>
-      <div class="mod mod--connect" style="--w: 343; --tile: #262b2f;"><video poster="img/petalite/connect-poster.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Connecting animation" src="video/petalite/connect.mp4"></video></div>
+      <!-- Connecting: rebuilt in HTML/CSS from the old video (6s loop) so it's sharp and sits on the tile colour.
+           Disc and label share the car tile's centre line and baseline -->
+      <div class="mod mod--car mod--conn" role="img" aria-label="Connecting animation">
+        <div class="conn" aria-hidden="true">
+          <i class="conn__ring"></i>
+          <i class="conn__disc"><svg viewBox="0 0 49 61"><path d="M27.2 1.8 V25.3 L47.2 27 L22.8 59.2 V35.4 L1.8 34 Z"/></svg></i>
+        </div>
+        <p class="car__name" aria-hidden="true">Connecting<span class="conn__dot">.</span><span class="conn__dot">.</span><span class="conn__dot">.</span></p>
+      </div>
       <!-- Vehicle: Figma's vector outline (slot 5, Group 274) with the name in HTML, set like "Connecting..."
            in the tile beside it (same size, same baseline). The blue dot pops in when the tile scrolls into view -->
       <div class="mod mod--car" role="img" aria-label="Vehicle detected: Tesla Model S">
@@ -284,7 +311,7 @@
 <script>
   // Vehicle tile: the blue dot pops in each time the tile comes into view
   (function () {
-    var el = document.querySelector('.mod--car'); if (!el) return;
+    var el = document.querySelector('.car__dot'); el = el && el.closest('.mod--car'); if (!el) return;
     if (!('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
     new IntersectionObserver(function (es) { es.forEach(function (e) { el.classList.toggle('is-in', e.isIntersecting); }); }, { threshold: 0.6 }).observe(el);
   })();
