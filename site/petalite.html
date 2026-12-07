@@ -92,11 +92,11 @@
     .mod--fill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--stroke-soft); pointer-events: none; }
     /* speed module: units of the tile width (cqw); text from the old video frame (Inter) */
     .mod--speed { container-type: size; }
-    .spd { position: absolute; left: 13.4cqw; bottom: 11.57cqw; /* 72 of the 536 tile, to the number baseline */ font-family: Inter, system-ui, sans-serif; white-space: nowrap; }
+    .spd { position: absolute; left: 50%; top: 50%; translate: -50% -50%; /* lockup centred on the tile (text stays left-aligned), like the connector module beside it */ font-family: Inter, system-ui, sans-serif; white-space: nowrap; }
     .spd :where(p) { margin: 0; line-height: 1; }
     .spd__label { font-size: 3.89cqw; font-weight: 400; color: #bacac8; }
     .spd__value { margin-top: 1.84cqw; /* 18 (of 536) from the label's descenders to the digits */ font-size: 13.4cqw; /* a step under the charge module's "51" */ font-weight: 400; letter-spacing: -0.01em; color: #f9f9fa; font-variant-numeric: tabular-nums; }
-    .spd__unit { margin-left: 1.63cqw; font-size: 3.23cqw; font-weight: 600; letter-spacing: 0; color: #b6c6c5; }
+    .spd__unit { margin-left: 0.51cqw; /* 6 (of 536) tighter */ font-size: 3.23cqw; font-weight: 600; letter-spacing: 0; color: #b6c6c5; }
     /* vehicle tile: sizes in tile widths (cqw), measured from the "Connecting..." film beside it.
        Car centred on the same height as its ring; name on the same baseline, at the same size */
     .mod--car { container-type: inline-size; }
